@@ -1,0 +1,16 @@
+# credentials (see README)
+tokens.py
+
+# downloaded ACL Anthology export
+cache/
+
+# search runs; only the CSVs of the run reported in the paper are tracked
+output/*
+!output/run_20260825-134940/
+output/run_20260825-134940/*
+!output/run_20260825-134940/combined.csv
+!output/run_20260825-134940/queries.csv
+!output/run_20260825-134940/run_info.csv
+
+__pycache__/
+*.pyc

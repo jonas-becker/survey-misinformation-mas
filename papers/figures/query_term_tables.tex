@@ -1,0 +1,110 @@
+% Requires \usepackage{booktabs}
+% Counts derived from output/run_20260825-134940/combined.csv
+% (column "Retrieved by (query:rank)", resolved through queries.csv),
+% papers/core_pool.csv (164 records) and the 66 works cited in Figures 3 and 4.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Query term} & \textbf{Retr.} & \textbf{Scr.} & \textbf{Incl.} & \textbf{Sole} \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Group 1: LLM}} \\
+\texttt{"large language model*"}   &   788 & 123 & 43 &  4 \\
+\texttt{LLM*}                      & 1,129 & 150 & 62 & 23 \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Group 2: Agents}} \\
+\texttt{agent*}                    & 1,222 & 164 & 66 & 15 \\
+\texttt{multiagent*}               &    13 &   2 &  0 &  0 \\
+\texttt{"multi-agent"}             &   307 & 102 & 51 &  0 \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Group 3: Misinformation}} \\
+\texttt{misinform*}                &   166 &  68 & 29 & 18 \\
+\texttt{disinform*}                &    26 &   7 &  0 &  0 \\
+\texttt{"false information"}       &    12 &   4 &  0 &  0 \\
+\texttt{"incorrect information"}   &    13 &   1 &  0 &  0 \\
+\texttt{"misleading information"}  &     8 &   3 &  2 &  0 \\
+\texttt{"false belief*"}           &    12 &   7 &  2 &  1 \\
+\texttt{"fake news"}               &    34 &  14 &  3 &  1 \\
+\texttt{rumor*}                    &    13 &   8 &  4 &  0 \\
+\texttt{poison*}                   &   218 &  22 &  7 &  4 \\
+\texttt{inject*}                   &   919 &  74 & 37 & 25 \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Group 4: Spread/mitigation/method}} \\
+\texttt{spread*}                   &    84 &  33 & 15 &  2 \\
+\texttt{propagat*}                 &   138 &  50 & 32 &  6 \\
+\texttt{disseminat*}               &    17 &   7 &  3 &  0 \\
+\texttt{mitigat*}                  &   248 &  38 & 18 &  3 \\
+\texttt{defen*}                    &   456 &  45 & 25 &  5 \\
+\texttt{detect*}                   &   461 &  62 & 19 &  5 \\
+\texttt{verif*}                    &   340 &  35 &  9 &  1 \\
+\texttt{simulat*}                  &   198 &  45 & 15 &  3 \\
+\texttt{measur*}                   &   185 &  16 & 10 &  2 \\
+\midrule
+\textbf{Unique records}            & 1,227 & 164 & 66 & -- \\
+\bottomrule
+\end{tabular}
+\caption{Records retrieved by each query term before and after manual
+filtering. \textbf{Retr.}: unique records after deduplication that were
+retrieved by at least one query containing the term. \textbf{Scr.}: of these,
+records that met K1--K4 in title and abstract screening. \textbf{Incl.}: works
+included after full-text reading. \textbf{Sole}: included works for which the
+term is the only term of its group that retrieved them. A record can be
+retrieved by several terms of a group, so columns do not add up to the number
+of unique records.}
+\label{tab:query-terms}
+\end{table}
+
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrrrrrrr@{}}
+\toprule
+ & \textbf{Taxonomy node} & $n$ &
+\rotatebox{90}{\texttt{misinform*}} &
+\rotatebox{90}{\texttt{"misleading information"}} &
+\rotatebox{90}{\texttt{"false belief*"}} &
+\rotatebox{90}{\texttt{"fake news"}} &
+\rotatebox{90}{\texttt{rumor*}} &
+\rotatebox{90}{\texttt{poison*}} &
+\rotatebox{90}{\texttt{inject*}} &
+\rotatebox{90}{\texttt{inject*} only} \\
+\midrule
+S1.1 & Malicious agents            &  6 & 4 & 1 & 1 &   & 1 &   &  4 & 1 \\
+S1.2 & Poisoned inputs             &  3 & 1 &   &   &   &   & 1 &  3 & 1 \\
+S1.3 & Model backdoors             &  3 &   &   &   &   &   &   &  3 & 3 \\
+S1.4 & Endogenous faults           &  3 &   &   &   &   &   & 1 &  2 & 2 \\
+S2.1 & Cascades \& content drift   & 10 & 7 &   &   & 1 &   &   &  5 & 3 \\
+S2.2 & Topology effects            &  9 & 5 &   & 1 & 2 & 1 &   &  2 & 2 \\
+S2.3 & Persistence                 &  2 &   &   &   &   &   & 1 &  2 & 1 \\
+S3.1 & Conformity \& group identity&  6 & 5 &   &   &   &   &   &  1 & 1 \\
+S3.2 & Agent dispositions          &  6 & 4 &   &   & 2 & 2 &   &    &   \\
+S3.3 & Persuasion                  &  4 & 4 &   &   &   &   &   &    &   \\
+\midrule
+M1.1 & Memory hygiene              &  4 &   &   &   &   &   & 3 &  2 & 1 \\
+M1.2 & Agent hardening             &  4 & 3 &   &   &   &   &   &  1 & 1 \\
+M1.3 & Topology design             &  4 & 2 &   &   &   &   &   &  3 & 2 \\
+M1.4 & Error memory \& repair      &  3 &   &   &   &   &   &   &  3 & 3 \\
+M1.5 & Interface security          &  2 &   &   &   &   &   &   &  2 & 2 \\
+M2.1 & Anomaly detection           & 12 & 2 & 1 &   &   &   & 1 & 11 & 8 \\
+M2.2 & Corrections \& warnings     &  8 & 6 &   &   & 3 & 2 &   &  2 &   \\
+M2.3 & Verification \& grounding   &  7 & 4 & 1 &   &   &   &   &  6 & 3 \\
+M2.4 & Trust \& consensus          &  4 & 2 &   &   &   &   & 1 &  1 & 1 \\
+\midrule
+     & \textbf{All included works} & 66 & 29 & 2 & 2 & 3 & 4 & 7 & 37 & 25 \\
+\bottomrule
+\end{tabular}
+\caption{Group-3 (misinformation) query terms that retrieved the included
+works, per taxonomy node. $n$ is the number of works placed in the node. A
+work can be retrieved by several terms and placed in up to two nodes of each
+taxonomy. The terms \texttt{disinform*}, \texttt{"false information"}, and
+\texttt{"incorrect information"} retrieved no included work and are omitted.
+\texttt{inject*} is not specific to adversarial settings: it retrieved two
+of the three works on endogenous faults through ``fault injection'' and
+related non-adversarial uses, and all three works on error memory and repair.}
+\label{tab:terms-per-node}
+\end{table*}

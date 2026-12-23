@@ -1,0 +1,20 @@
+﻿Setting,Value
+Run date,2026-08-25T13:49:40
+Sources,all
+Rank mode Semantic Scholar,relevance
+S2 relevance engine,local
+Rank mode ACL Anthology,relevance
+Papers kept per source,5000
+Strict keyword filter (S2 relevance 'api' engine),True
+Semantic Scholar API key used,yes (from tokens.py)
+Keyword groups,"(""large language model*"" OR LLM*) AND (agent* OR multiagent* OR ""multi-agent"") AND (misinform* OR disinform* OR ""false information"" OR ""incorrect information"" OR ""misleading information"" OR ""false belief*"" OR ""fake news"" OR rumor* OR poison* OR inject*) AND (spread* OR propagat* OR disseminat* OR mitigat* OR defen* OR detect* OR verif* OR simulat* OR measur*)"
+s2_mode,relevance (local keyword scoring per query)
+s2_queries,540
+s2_unique_papers,1216
+acl_dataset_size,127488
+acl_keyword_matches,70
+acl_mode,relevance
+acl_unique_papers,70
+arXiv preprints checked on Crossref,564
+arXiv preprints with published version found,69
+Cross-source duplicates merged,59
